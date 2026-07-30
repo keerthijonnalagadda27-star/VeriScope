@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        *{margin:0; padding:0; box-sizing:border-box}
+        body{
+            width:300px;
+            font-family: -apple-system, BlinkMacSystemFont,sans-serif;
+            background-color: #fafaf9;
+            color:#111827
+
+        }
+        .header{
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo{
+            font-size: 20px;
+        }
+        .title{font-weight:700;font-size:15px;}
+        .subtitle{
+            color:#9ca3af;
+            font-size:11px;
+        }
+        .body{
+            padding:14px;
+        }
+        .status-box{
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .status-connected{
+            color: #16a34a; 
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .status-disconnected { color: #dc2626; font-size: 13px; font-weight: 500; }
+        input{
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 13px;
+            outline: none;
+            margin-bottom: 8px;
+            background: white;
+        }
+        input:focus { border-color: #111827; }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #111827;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        button:hover { background: #374151; }
+        .logout-btn {
+            background: white;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            margin-top: 8px;
+        }
+        .logout-btn:hover { background: #fef2f2; }
+        .error { color: #dc2626; font-size: 12px; margin-top: 6px; text-align: center; }
+        .info { color: #6b7280; font-size: 11px; text-align: center; margin-top: 8px; line-height: 1.4; }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="header">
+        <span class="logo">🔍</span>
+    <div>
+        <div class="title">VeriScope</div>
+        <div class="subtitle">AI powered fake news detector</div>
+        </div>
+    </div>
+    
+    <div class="body">
+        <div class="status-box" id="status-box">
+            <div id="status-text" class="status-disconnected">Not logged in</div>
+        </div>
+
+        <div id="login-section">
+            <input type="email" id="email" placeholder="Email"/>
+            <input type="password" id="password" placeholder="Password"/>
+            <button id="login-btn">Login</button>
+            <div class="error" id="error-msg"></div>
+        </div>
+        <div id="logged-section" style="display:none;">
+            <button class="logout-btn" id="logout-btn">Logout</button>
+            <p class="info">VeriScope will automatically check news articles as you browse.</p>
+        </div>
+
+    </div>
+    <script src="popup.js"></script>
+    
+</body>
+</html>
