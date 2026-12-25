@@ -74,12 +74,10 @@ Results shown on dashboard
 ---
 
 ## 📊 ML Model
-
-- **Dataset:** Kaggle ISOT Fake News Dataset (44,898 labeled articles)
-- **Algorithm:** TF-IDF + Logistic Regression
-- **Accuracy:** 98.56% on held-out test data
-- **Features:** 111,996 TF-IDF features from training corpus
-- **Saved with:** joblib for fast loading at API startup
+- **Dataset:** Kaggle ISOT Fake News (44,898 articles), 80/20 split → 35,918 train / 8,980 test
+- **Model:** TF-IDF (default `TfidfVectorizer`, ~112K features) + Logistic Regression
+- **Accuracy:** 98.56% on the held-out test split
+- **Known limitation:** ISOT's real articles are mostly Reuters, so the model generalises poorly to other publishers (e.g. Indian outlets get low confidence)
 
 ---
 
