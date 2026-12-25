@@ -56,7 +56,7 @@ FastAPI Backend
 └── Text → used directly
 ↓
 ML Pipeline (scikit-learn)
-├── TF-IDF vectorization (100K features, ngram 1-3)
+├── TF-IDF vectorization (~112K features).
 ├── Logistic Regression classifier
 └── Returns: REAL/FAKE + confidence %
 ↓
