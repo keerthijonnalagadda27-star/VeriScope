@@ -39,7 +39,7 @@ function Dashboard() {
             if (activeTab === 'text') {
                 if (!textInput.trim()) { setError('Please enter some text'); setLoading(false); return }
                 response = await api.post('/verify/text', { text: textInput })
-                const dna = await api.post('/verify/dna', { text: textInput })
+                const dna = await api.post('/verify/dna', { text: response.data.title || urlInput })
                 setDnaResult(dna.data)
 
             } else if (activeTab === 'url') {

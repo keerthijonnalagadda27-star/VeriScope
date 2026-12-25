@@ -1,6 +1,7 @@
 package com.veriscope.dsa_service;
 import java.util.*;
 
+
 public class SpreadGraph {
     private HashMap<String,ArticleNode>nodes;
     private HashMap<String,List<String>>adjacencyList;
@@ -57,6 +58,26 @@ public class SpreadGraph {
     }
     public HashMap<String,List<String>>getAdjacencyList(){
         return adjacencyList;
+    }
+
+    public LinkedHashMap<String,Integer>bfsLevels(String originDomain){
+        LinkedHashMap<String,Integer> level = new LinkedHashMap<>();
+        if(!nodes.containsKey(originDomain)) return level;
+
+        Queue<String>queue=new LinkedList<>();
+        queue.add(originDomain);
+        level.put(originDomain,0);  // ahh map double avuthadii as the visited set
+        while(!queue.isEmpty()){
+            String current=queue.poll();
+            for(String neighbour:adjacencyList.getOrDefault(current,new ArrayList<>())){
+                if(level.containsKey(neighbour)){
+                    level.put(neighbour,level.get(neighbour)+1);
+                    queue.add(neighbour);
+                }
+            }
+        }
+        return level;
+
     }
 
 
